@@ -1,6 +1,6 @@
 # Predicción del rendimiento académico
 
-Proyecto del trabajo final: prepara el dataset de Matemáticas `student-mat.csv`, compara tres clasificadores supervisados y ofrece una aplicación para estimar el nivel académico bajo, medio o alto.
+Proyecto del trabajo final: prepara el dataset de Matemáticas `student-mat.csv`, compara cuatro clasificadores supervisados y ofrece una aplicación para estimar el nivel académico bajo, medio o alto.
 
 ## Dataset
 
@@ -20,6 +20,7 @@ Los umbrales del proyecto son propuestas que deben confirmarse con el docente:
 rendimiento-estudiantes/
 ├── app/
 │   ├── main.py
+│   ├── modelos.py               # estimador direccional usado por la API
 │   └── static/                 # interfaz del dashboard
 ├── data/
 │   └── student-mat.csv
@@ -28,6 +29,7 @@ rendimiento-estudiantes/
 ├── training/
 │   ├── train.py
 │   └── resultados_entrenamiento.txt
+├── entrenamiento_colab.ipynb    # notebook listo para ejecutar en Google Colab
 ├── requirements.txt
 └── INFORME.md
 ```
@@ -42,11 +44,15 @@ python -m venv .venv
 .venv\Scripts\python.exe training\train.py
 ```
 
-El script prepara las variables, crea el target de tres niveles, guarda el análisis exploratorio en `reports/`, compara Árbol de Decisión, Random Forest y KNN mediante validación cruzada estratificada, evalúa el modelo final en una partición de prueba y guarda resultados en `training/resultados_entrenamiento.txt` y `models/metadata.json`.
+El script prepara las variables, crea el target de tres niveles, guarda el análisis exploratorio en `reports/` y compara Árbol de Decisión, Random Forest, KNN y Regresión Logística Direccional con validación cruzada estratificada. Guarda las métricas y matrices en `training/resultados_entrenamiento.txt` y `models/metadata.json`.
 
-El criterio de selección prioriza el Recall de la clase `bajo` en validación cruzada y usa F1 macro para desempatar. Esto pone atención en encontrar a los estudiantes que podrían necesitar seguimiento. Las cifras generadas en tu ejecución son las que se deben trasladar al informe; no reutilices métricas de una ejecución anterior si cambiaste código o entorno.
+La aplicación usa una variante de Regresión Logística con direcciones pedagógicas explícitas: más notas, estudio, apoyos y actividades desplazan la estimación hacia niveles superiores; más inasistencias y cursos reprobados la desplazan hacia niveles inferiores. Así se pueden mostrar aportes aditivos y evitar que el modelo aprenda una dirección contraria en esas variables. Esta elección no gana todas las métricas: en esta ejecución Árbol y Random Forest obtuvieron mejor Accuracy y F1 macro. Las métricas deben volver a generarse en la ejecución de entrega.
 
-La aplicación carga un solo modelo de tres clases. La etiqueta de aprobación se deriva del nivel predicho (bajo = no aprobaría; medio/alto = aprobaría), para que los dos resultados categóricos no se contradigan. La probabilidad de aprobación es la suma de las probabilidades de medio y alto.
+### Ejecutar en Google Colab
+
+Sube `entrenamiento_colab.ipynb` a Colab y ejecuta las celdas en orden. Cuando lo solicite, sube `rendimiento-estudiantes-final.zip`. El notebook instala las dependencias de entrenamiento, extrae el proyecto, ejecuta la comparación y presenta una tabla de métricas, matrices de confusión, aportes de la Regresión Logística y archivos descargables. Guarda capturas de esas salidas para el informe.
+
+La aplicación carga un modelo de tres clases y muestra el nivel estimado, la distribución de probabilidades y la aprobación derivada (bajo = no aprobaría; medio/alto = aprobaría). Las direcciones de las variables están impuestas como una decisión pedagógica del proyecto; la magnitud de sus aportes se aprende de los datos. Las predicciones son orientativas y no causales.
 
 ## Ejecutar el dashboard localmente
 

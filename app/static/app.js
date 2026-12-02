@@ -114,4 +114,5 @@ function mostrar(resultado) {
     row.append(label, track, percent);
     bars.appendChild(row);
   });
+
 }

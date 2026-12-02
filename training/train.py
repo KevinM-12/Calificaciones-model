@@ -3,12 +3,13 @@
 Uso desde la raíz del proyecto:
     python training/train.py
 
-El modelo se selecciona priorizando Recall de la clase "bajo" en validación
-cruzada; F1 macro desempata. El conjunto de prueba se reserva para informar
-el rendimiento final.
+Se comparan cuatro clasificadores. La Regresión Logística se utiliza como
+modelo final explicable: aprende pesos aditivos para las entradas. Los otros
+modelos se evalúan en la misma partición para contextualizar el desempeño.
 """
 import json
 import os
+import sys
 from pathlib import Path
 
 # Matplotlib necesita una caché escribible; mantenerla dentro del proyecto.
@@ -43,8 +44,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from app.modelos import RegresionLogisticaDireccional
+
+
 CSV = ROOT / "data" / "student-mat.csv"
 MODELS = ROOT / "models"
 REPORTS = ROOT / "reports"
@@ -91,6 +96,28 @@ def evaluar(y_real, pred, etiquetas):
         },
         "matriz_confusion": confusion_matrix(y_real, pred, labels=etiquetas).tolist(),
     }
+
+
+def aportes_por_variable(pipeline, fila, clase):
+    """Aportes de las entradas al logit de una clase en la Regresión Logística."""
+    pre = pipeline.named_steps["pre"]
+    clasificador = pipeline.named_steps["modelo"]
+    transformada = pre.transform(fila)
+    if hasattr(transformada, "toarray"):
+        transformada = transformada.toarray()
+    transformada = np.asarray(transformada)[0]
+    nombres_codificados = pre.get_feature_names_out()
+    indice_clase = list(clasificador.classes_).index(clase)
+    coeficientes = clasificador.coef_[indice_clase]
+    aportes = {}
+    for variable in FEATURES:
+        posiciones = [
+            i for i, nombre in enumerate(nombres_codificados)
+            if nombre.startswith(f"numericas__{variable}")
+            or nombre.startswith(f"categoricas__{variable}_")
+        ]
+        aportes[variable] = float(sum(transformada[i] * coeficientes[i] for i in posiciones))
+    return aportes
 
 
 def guardar_eda(df):
@@ -231,6 +258,13 @@ def main():
             True,
             {"modelo__n_neighbors": [3, 5, 7, 9, 11, 15], "modelo__weights": ["uniform", "distance"]},
         ),
+        "Regresión Logística Direccional": (
+            RegresionLogisticaDireccional(
+                solver="lbfgs", class_weight="balanced", max_iter=4000, random_state=SEED
+            ),
+            True,
+            {"modelo__C": [0.01, 0.1, 1.0, 10.0]},
+        ),
     }
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     scoring = {"f1_macro": "f1_macro", "recall_bajo": recall_bajo_cv}
@@ -253,10 +287,14 @@ def main():
             "prueba": evaluar(y_test, pred, NIVELES),
         }
 
-    # Criterio educativo: detectar nivel bajo; macro F1 desempata.
-    elegido = max(
-        ajustados,
-        key=lambda n: (round(resultados[n]["cv_recall_bajo"], 3), resultados[n]["cv_f1_macro"]),
+    # La aplicación usa la variante direccional para hacer explícitas las
+    # expectativas pedagógicas por variable y exponer sus aportes aditivos.
+    elegido = "Regresión Logística Direccional"
+    criterio_seleccion = (
+        "Regresión Logística Direccional elegida para mostrar aportes aditivos y "
+        "respetar direcciones pedagógicas explícitas: notas, estudio, apoyos y "
+        "actividades favorecen niveles superiores; inasistencias y fallos los reducen. "
+        "Las métricas se comparan con Árbol, Random Forest y KNN."
     )
 
     # Aprobación complementaria derivada del nivel para que ambos resultados
@@ -290,6 +328,7 @@ def main():
             for clase, prob in zip(demo_modelo.classes_, demo_probs)
         },
         "entrada": demo_entrada,
+        "aportes_logit": aportes_por_variable(demo_modelo, demo_x, demo_pred),
     }
 
     MODELS.mkdir(exist_ok=True)
@@ -305,7 +344,7 @@ def main():
         "categoricas": CAT,
         "niveles": NIVELES,
         "umbrales": {"medio_desde": UMBRAL_MEDIO, "alto_desde": UMBRAL_ALTO},
-        "criterio_seleccion": "Mayor Recall de la clase bajo en validación cruzada; F1 macro desempata.",
+        "criterio_seleccion": criterio_seleccion,
         "modelo_elegido": elegido,
         "semilla": SEED,
         "n_total": int(len(df)),
@@ -353,6 +392,9 @@ def main():
         salida.append(f"  Matriz de confusión (orden {NIVELES}): {p['matriz_confusion']}")
 
     salida.append(f"\nMODELO ELEGIDO: {elegido}")
+    salida.append("Aportes de Regresión Logística Direccional al logit de la clase predicha en el ejemplo:")
+    for variable, aporte in demo["aportes_logit"].items():
+        salida.append(f"  {variable}: {aporte:+.4f}")
     salida.append(
         f"Aprobado derivado (prueba): Accuracy={r_estado['accuracy']:.3f} | "
         f"Recall no aprobado={r_estado['por_clase']['no_aprobado']['recall']:.3f}"

@@ -1,6 +1,6 @@
 Filas: 395 | Nulos entradas/target: 0
 Entrenamiento: 316 | Prueba: 79
-Criterio de selección: Mayor Recall de la clase bajo en validación cruzada; F1 macro desempata.
+Criterio de selección: Regresión Logística Direccional elegida para mostrar aportes aditivos y respetar direcciones pedagógicas explícitas: notas, estudio, apoyos y actividades favorecen niveles superiores; inasistencias y fallos los reducen. Las métricas se comparan con Árbol, Random Forest y KNN.
 
 === Línea base (clase mayoritaria) ===
 Accuracy=0.481 | Macro F1=0.217
@@ -26,7 +26,24 @@ PRUEBA: Accuracy=0.772 | Precision macro=0.815 | Recall macro=0.757 | F1 macro=0
   alto: precision=0.800 recall=0.800 f1=0.800 n=15
   Matriz de confusión (orden ['bajo', 'medio', 'alto']): [[15, 11, 0], [1, 34, 3], [0, 3, 12]]
 
-MODELO ELEGIDO: Árbol de Decisión
-Aprobado derivado (prueba): Accuracy=0.873 | Recall no aprobado=0.885
+[Regresión Logística Direccional] parámetros={'modelo__C': 10.0} | CV Recall bajo=0.866 | CV F1 macro=0.861
+PRUEBA: Accuracy=0.823 | Precision macro=0.828 | Recall macro=0.857 | F1 macro=0.840
+  bajo: precision=0.750 recall=0.808 f1=0.778 n=26
+  medio: precision=0.853 recall=0.763 f1=0.806 n=38
+  alto: precision=0.882 recall=1.000 f1=0.938 n=15
+  Matriz de confusión (orden ['bajo', 'medio', 'alto']): [[21, 5, 0], [7, 29, 2], [0, 0, 15]]
+
+MODELO ELEGIDO: Regresión Logística Direccional
+Aportes de Regresión Logística Direccional al logit de la clase predicha en el ejemplo:
+  G1: +1.5556
+  G2: +4.8603
+  absences: -0.2981
+  failures: -0.0231
+  studytime: -0.0018
+  schoolsup: +0.2036
+  famsup: -0.0966
+  paid: -0.0109
+  activities: +0.0391
+Aprobado derivado (prueba): Accuracy=0.848 | Recall no aprobado=0.808
 Ejemplo de prueba no visto: real=bajo | predicho=bajo | entrada en reports/prediccion_ejemplo_prueba.json
 Modelo guardado: C:\Users\Kevin\Desktop\Elonichan456\rendimiento-estudiantes\models\modelo_nivel.joblib

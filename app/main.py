@@ -23,14 +23,13 @@ meta = json.loads((ROOT / "models" / "metadata.json").read_text(encoding="utf-8"
 
 app = FastAPI(title="Predicción orientativa del rendimiento académico")
 
-
 class Estudiante(BaseModel):
     """Variables de entrada con los mismos nombres y rangos del dataset."""
 
     G1: int = Field(ge=0, le=20, description="Nota del primer periodo (0-20)")
     G2: int = Field(ge=0, le=20, description="Nota del segundo periodo (0-20)")
     absences: int = Field(ge=0, le=100, description="Número de inasistencias")
-    failures: int = Field(ge=0, le=4, description="Cursos reprobados previamente")
+    failures: int = Field(ge=0, le=3, description="Cursos reprobados previamente; 3 representa tres o más")
     studytime: int = Field(ge=1, le=4, description="Horas de estudio semanal codificadas 1-4")
     schoolsup: Literal["yes", "no"]
     famsup: Literal["yes", "no"]
