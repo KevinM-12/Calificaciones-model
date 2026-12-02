@@ -1,0 +1,6 @@
+.venv/
+.matplotlib-cache/
+__pycache__/
+training/
+data/
+reports/

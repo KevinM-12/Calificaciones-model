@@ -1,0 +1,21 @@
+{
+  "uso": "Ejemplo de una fila del conjunto de prueba; no participó en el entrenamiento.",
+  "nivel_real": "bajo",
+  "nivel_predicho": "bajo",
+  "probabilidades": {
+    "alto": 0.0,
+    "bajo": 0.8036864312680434,
+    "medio": 0.19631356873195668
+  },
+  "entrada": {
+    "G1": 7,
+    "G2": 8,
+    "absences": 0,
+    "failures": 0,
+    "studytime": 2,
+    "schoolsup": "no",
+    "famsup": "yes",
+    "paid": "yes",
+    "activities": "no"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "filas": 395,
+  "columnas": 33,
+  "nulos_total": 0,
+  "distribucion_nivel": {
+    "bajo": 130,
+    "medio": 192,
+    "alto": 73
+  },
+  "G3_promedio_por_nivel": {
+    "alto": 16.21917808219178,
+    "bajo": 5.384615384615385,
+    "medio": 11.614583333333334
+  },
+  "inasistencias_mediana_por_nivel": {
+    "alto": 2.0,
+    "bajo": 4.0,
+    "medio": 4.0
+  },
+  "correlacion_G1_G3": 0.8014679320174145,
+  "correlacion_G2_G3": 0.904867989269301
+}

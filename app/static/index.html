@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Rendimiento académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M7 22.5 13.2 16l4.2 4.1L25 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.5 11H25v5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="header-copy">
+        <p class="eyebrow">PANEL ACADÉMICO</p>
+        <h1>Rendimiento académico</h1>
+        <p class="header-subtitle">Completa los datos y consulta una estimación.</p>
+      </div>
+      <div class="header-sparkle" aria-hidden="true">✳</div>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5 20 7v5.2c0 4.4-3 7.3-8 8.8-5-1.5-8-4.4-8-8.8V7l8-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m8.5 12 2.2 2.2 4.8-4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="form-title">Datos del estudiante</h2>
+            <p>Ingresa la información para comenzar</p>
+          </div>
+        </div>
+
+        <div class="examples-row">
+          <span class="examples-label">Probar ejemplo</span>
+          <div class="examples">
+            <button type="button" class="example-chip" data-ej="bajo">Riesgo alto</button>
+            <button type="button" class="example-chip" data-ej="medio">Intermedio</button>
+            <button type="button" class="example-chip" data-ej="alto">Buen rendimiento</button>
+          </div>
+        </div>
+
+        <form id="form">
+          <div class="form-fields">
+            <label class="field">
+              <span>Nota 1 <small>0–20</small></span>
+              <input type="number" name="G1" min="0" max="20" value="10" required>
+            </label>
+            <label class="field">
+              <span>Nota 2 <small>0–20</small></span>
+              <input type="number" name="G2" min="0" max="20" value="10" required>
+            </label>
+            <label class="field">
+              <span>Inasistencias</span>
+              <input type="number" name="absences" min="0" max="100" value="4" required>
+            </label>
+            <label class="field">
+              <span>Cursos reprobados anteriormente</span>
+              <select name="failures">
+                <option value="0" selected>0 cursos</option>
+                <option value="1">1 curso</option>
+                <option value="2">2 cursos</option>
+                <option value="3">3 cursos</option>
+                <option value="4">4 o más cursos</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Horas de estudio por semana</span>
+              <select name="studytime">
+                <option value="1">Menos de 2 h</option>
+                <option value="2" selected>De 2 a 5 h</option>
+                <option value="3">De 5 a 10 h</option>
+                <option value="4">Más de 10 h</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Apoyo extra de la escuela</span>
+              <select name="schoolsup"><option value="no" selected>No</option><option value="yes">Sí</option></select>
+            </label>
+            <label class="field">
+              <span>Apoyo educativo familiar</span>
+              <select name="famsup"><option value="no">No</option><option value="yes" selected>Sí</option></select>
+            </label>
+            <label class="field">
+              <span>Clases extra pagadas</span>
+              <select name="paid"><option value="no" selected>No</option><option value="yes">Sí</option></select>
+            </label>
+            <label class="field">
+              <span>Actividades extracurriculares</span>
+              <select name="activities"><option value="no" selected>No</option><option value="yes">Sí</option></select>
+            </label>
+          </div>
+          <button type="submit" class="submit-button">
+            <span>Ver predicción</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="section-heading result-heading">
+          <div class="heading-icon result-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="m7 15 4-4 3 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="19" cy="7" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="result-title">Tu predicción</h2>
+            <p id="result-description">Aquí aparecerá el resultado</p>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <span class="spark spark-one">✦</span>
+            <span class="spark spark-two">✦</span>
+            <div class="illustration-card">
+              <div class="illustration-line line-short"></div>
+              <div class="illustration-line"></div>
+              <div class="illustration-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="illustration-orb"></div>
+          </div>
+          <h3>Todo listo para empezar</h3>
+          <p>Completa el formulario y aquí verás el nivel estimado.</p>
+        </div>
+
+        <div class="result-content" id="result-content" hidden>
+          <div class="result-tiles">
+            <article class="result-tile level-tile" id="level-tile">
+              <span class="tile-label">Nivel estimado</span>
+              <strong id="nivel">—</strong>
+              <span class="tile-decoration" aria-hidden="true">✦</span>
+            </article>
+            <article class="result-tile approval-tile" id="approval-tile">
+              <span class="tile-label">Aprobación estimada</span>
+              <strong id="aprobado">—</strong>
+              <span class="approval-percent" id="approval-percent"></span>
+            </article>
+          </div>
+
+          <div class="probability-section">
+            <div class="probability-heading">
+              <h3>Distribución por nivel</h3>
+              <span>Probabilidad</span>
+            </div>
+            <div id="barras" class="probability-bars"></div>
+          </div>
+          <p class="case-note" id="caso-limite" hidden></p>
+        </div>
+
+        <div class="error-state" id="error-state" hidden role="alert"></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span class="footer-dot"></span> Predicción lista cuando tú lo estés</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
